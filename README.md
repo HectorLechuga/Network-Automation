@@ -16,7 +16,7 @@ enterprise network using Cisco Modeling Labs (CML).
 
 ## Network Topology
 
-![Network Topology](docs/screenshots/network-topology/cml-network-topology.png)
+![Network Topology](/docs/screenshots/network-topology.png)
 
 For additional infrastructure details, see the
 [Network Architecture](docs/network-architecture.md) documentation.

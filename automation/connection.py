@@ -4,6 +4,7 @@ from netmiko import ConnectHandler
 def connect_devices(device):
     username = os.getenv("network_username")
     password = os.getenv("network_password")
+    secret = os.getenv("network_secret")
 
     if not username:
         raise ValueError("Network credentials are not configured")
@@ -12,7 +13,11 @@ def connect_devices(device):
         "device_type": device["device_type"],
         "host": device["host"],
         "username": username,
-        "password": password
+        "password": password,
+        "secret": secret
     }
 
-    return ConnectHandler(**connection_params)
+    connection = ConnectHandler(**connection_params)
+    connection.enable()
+
+    return connection
