@@ -3,6 +3,7 @@ from automation.connection import connect_devices
 
 devices = load_inventory()
 
-with connect_devices(devices[0]) as connection:
-    print(connection.find_prompt())
-    print(connection.send_command("show ip interface brief"))
+for device in devices:
+    with connect_devices(device) as connection:
+        print(connection.find_prompt())
+        print(connection.send_command("show ip interface brief") + "\n")

@@ -1,42 +1,85 @@
-# Network Automation using Cisco Devices
 
-## Project Overview
+# Enterprise Network Automation & Configuration Management Framework
 
-This projects demostrates the use of Python and Netmiko to automate network management tasks across Cisco networking devices.
+## Overview
 
-Using Cisco DevNet Sandbox, I developed and test Python scripts in a virtual networking environment to gain hands on experience with network automation to simplify repetitive network management tasks.
+A modular Python-based network automation framework designed
+to automate network operations, configuration compliance,
+and configuration management across enterprise network devices.
 
-## Tools and Platforms
+The project emphasizes reusable automation components,
+centralized infrastructure data, secure device connectivity,
+and scalable software architecture.
 
-- **Python** - Network automation scripting
-- **Netmiko** - SSH based network device management
-- **Network Operating Systems** - Cisco IOS XE, NX-OS, and IOS XR
-- **Cisco DevNet Sandbox** - Virtual lab environment
-- **Github** - Version control
-- **VS Code** - Developement environment
+Development and validation are performed within a simulated
+enterprise network using Cisco Modeling Labs (CML).
 
-## Project Phases
+## Network Topology
 
-### Phase 1: Automated Device Inventory 
+![Network Topology](docs/screenshots/network-topology/cml-network-topology.png)
 
-Developed a Python script to establish an SSH connection to a Cisco Catalyst 8000v router and automatically retrieve device information, interface status, and routing information.
+For additional infrastructure details, see the
+[Network Architecture](docs/network-architecture.md) documentation.
 
-**Python Script:** [device_inventory.py](scripts/device_inventory.py)
+## Current Capabilities
 
-**Documentation:** [Phase 1: Automated Device Inventory](docs/phase1-device-inventory.md)
+- Centralized YAML-based device inventory
+- Automated inventory loading and input validation
+- Reusable Netmiko connection module
+- Environment variable-based authentication
+- Role-based device classification
+- Modular Python architecture
 
-### Phase 2: Multi-Device Automation
+## Technologies
 
-Expanded the automation to support multiple Cisco devices running IOS XE, NX-OS, and IOS XR. Implemented OS command execution, organized device output, and connection error handling.
+| Technology | Purpose |
+|------------|---------|
+| Python | Core automation and application logic |
+| Netmiko | Programmatic network device connectivity |
+| YAML | Structured infrastructure data |
+| PyYAML | YAML parsing and processing |
+| Cisco Modeling Labs | Network simulation and validation |
+| Cisco IOS XE | Network operating system |
+| SSH | Secure remote device access |
+| Git / GitHub | Version control |
 
-**Python Script:** [multi_device_automation.py](scripts/multi_device_automation.py)
+## Repository Structure
 
-**Documentation:** [Phase 2: Multi-Device Automation](docs/phase2-multi-device-automation.md)
+```
+Network-Automation/
+├── automation/       # Reusable automation modules
+├── inventory/        # Centralized device inventory
+├── scripts/          # Standalone automation prototypes
+├── backups/          # Configuration backups
+├── reports/          # Generated automation reports
+├── docs/             # Project documentation
+├── requirements.txt  # Python dependencies
+└── README.md
+```
 
-## Security
-- Authentication credentials are not hardcoded into Python scripts
-- SSH passwords are retrieved from environment variables using Python's `os` module
+## Documentation
 
-## Documentation 
+- [Network Architecture](docs/network-architecture.md)
+- [Framework Implementation](docs/implementation.md)
+- [Development History](docs/development-history/)
 
-Each project phases includes detailed explainations, testing results, and screenshots in the [docs](docs/) directory.
+## Development Roadmap
+
+- [x] Centralized device inventory
+- [x] Inventory validation
+- [x] Modular connection management
+- [ ] Multi-device connectivity validation
+- [ ] Device information collection
+- [ ] Centralized command-line interface
+- [ ] Configuration compliance auditing
+- [ ] Configuration drift detection
+- [ ] Automated configuration backups
+- [ ] Configuration deployment and remediation
+- [ ] Configuration rollback
+- [ ] Post-change network validation
+- [ ] Model-driven programmability
+- [ ] Automated testing and CI/CD
+
+## Project Status
+
+Work in progress!

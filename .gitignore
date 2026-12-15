@@ -239,3 +239,6 @@ reports/*
 
 # macOS
 .DS_Store
+
+# Internal development documentation
+docs/internal/*
