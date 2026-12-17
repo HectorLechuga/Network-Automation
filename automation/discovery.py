@@ -25,4 +25,4 @@ def collect_device_information(connection, device):
     for command in commands:
         results[command] = connection.send_command(command)
         
-        return results
+    return results

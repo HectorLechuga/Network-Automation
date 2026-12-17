@@ -14,21 +14,21 @@ and scalable software architecture.
 Development and validation are performed within a simulated
 enterprise network using Cisco Modeling Labs (CML).
 
+## Current Capabilities
+
+| Capability | Description |
+|------------|---------|
+| Inventory Management | Centralized YAML inventory, input validation, and dynamic device filtering by hostname and role  |
+| Connection Management | Reusbale Netmiko SSH connections |
+| Device Discovery | Automated collection of device information using common and role specific commands |
+| Command-Line Interface | Unified application |
+
 ## Network Topology
 
 ![Network Topology](/docs/screenshots/network-topology.png)
 
 For additional infrastructure details, see the
 [Network Architecture](docs/network-architecture.md) documentation.
-
-## Current Capabilities
-
-- Centralized YAML-based device inventory
-- Automated inventory loading and input validation
-- Reusable Netmiko connection module
-- Environment variable-based authentication
-- Role-based device classification
-- Modular Python architecture
 
 ## Technologies
 
@@ -42,6 +42,23 @@ For additional infrastructure details, see the
 | Cisco IOS XE | Network operating system |
 | SSH | Secure remote device access |
 | Git / GitHub | Version control |
+
+## Custom CLI Commands
+
+# Displays available automation operations
+`python main.py --help`
+
+# Display discovery options 
+`python main.py discover --help`
+
+# Discover all inventory devices 
+`python main.py discover`
+
+# Discover a specific device 
+`python main.py discover --device R1` 
+
+# Discover devices by network role 
+`python main.py discover --role router`
 
 ## Repository Structure
 
@@ -65,21 +82,17 @@ Network-Automation/
 
 ## Development Roadmap
 
-- [x] Centralized device inventory
-- [x] Inventory validation
-- [x] Modular connection management
-- [ ] Multi-device connectivity validation
-- [ ] Device information collection
-- [ ] Centralized command-line interface
+- [x] Core automation framework
+- [x] Device discovery
+- [x] Custom CLI and dynamic device filtering
 - [ ] Configuration compliance auditing
 - [ ] Configuration drift detection
-- [ ] Automated configuration backups
-- [ ] Configuration deployment and remediation
-- [ ] Configuration rollback
+- [ ] Configuration backup and management
+- [ ] Automated remediation and rollback
 - [ ] Post-change network validation
 - [ ] Model-driven programmability
 - [ ] Automated testing and CI/CD
 
 ## Project Status
 
-Work in progress!
+Under active developement. The core automation framework, device discovery, and CLI have been implemented. Next up is developing configuration compliance auditing and declarative network configuration baselines. 

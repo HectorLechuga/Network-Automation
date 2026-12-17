@@ -1,5 +1,5 @@
 import argparse
-from automation.inventory import load_inventory
+from automation.inventory import load_inventory, filter_devices
 from automation.connection import connect_devices
 from automation.discovery import collect_device_information
 from netmiko.exceptions import (NetmikoTimeoutException, NetmikoAuthenticationException)
@@ -26,13 +26,12 @@ def parse_arguments():
 
     discovery_parser.add_argument(
         "--role",
-        help="Select device by network role eg. router / switch"
+        help="Select devices by network role eg. router / switch"
     )
-    
+
     return parser.parse_args()
 
-def main():
-    devices = load_inventory()
+def run_discovery(devices):
 
     for device in devices:
         hostname = device["hostname"]
@@ -59,6 +58,21 @@ def main():
         
         except Exception as error:
             print(f"{hostname}: {error}")
+
+def main():
+    args = parse_arguments()
+    devices = load_inventory()
+
+    devices = filter_devices(devices, hostname=args.device, role=args.role)
+
+    if not devices:
+        print("No devices match the specified criteria")
+        raise SystemExit(1)
+    
+    print(f"Selected {len(devices)} device(s)")
+
+    if args.action == "discover":
+        run_discovery(devices)
 
 if __name__ == "__main__":
     main()

@@ -26,6 +26,20 @@ def load_inventory():
 
     return data["devices"]
 
+def filter_devices(devices, hostname=None, role=None):
+    filtered_devices = []
+
+    for device in devices:
+
+        if hostname and device["hostname"].lower() != hostname.lower():
+            continue
+
+        if role and device["role"] != role:
+            continue
+
+        filtered_devices.append(device)
+    return filtered_devices
+
 if __name__ == "__main__":
     devices = load_inventory()
 

@@ -8,7 +8,7 @@ This specific environment will be testing for network automation, configuration 
 
 ## Network Topology 
 
-![CML Network Topology](Screenshots/network-topology.png)
+![CML Network Topology](./screenshots/network-topology.png)
 
 | Device | Platform | Management IP | Role |
 |--------|----------|---------------|------|

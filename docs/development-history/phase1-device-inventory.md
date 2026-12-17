@@ -30,13 +30,13 @@ A `try/except` block handles connection and command execution errors.
 
 ## Testing and Results
 
-![Netmiko Script Execution](/docs/Screenshots/phase1-netmiko-script-execution.png)
+![Netmiko Script Execution](Screenshots/Phase1/phase1-netmiko-script-execution.png)
 
-![Additional Script Output](/docs/Screenshots/phase1-netmiko-script-execution-2.png)
+![Additional Script Output](Screenshots/Phase1/phase1-netmiko-script-execution-2.png)
 
 ### Network Topology
 
-![Network Topology](/docs/Screenshots/phase1-network-topology.png)
+![Network Topology](Screenshots/Phase1/phase1-network-topology.png)
 
 ## Summary
 

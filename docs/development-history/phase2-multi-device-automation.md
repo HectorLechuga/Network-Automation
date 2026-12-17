@@ -55,7 +55,7 @@ Tested the script using an unreachable IP address (`10.10.20.41`). The script re
 
 ### Network Topology
 
-![Network Topology](/docs/Screenshots/phase1-network-topology.png)
+![Network Topology](Screenshots/Phase1/phase1-network-topology.png)
 
 ## Summary
 
