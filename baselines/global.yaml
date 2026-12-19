@@ -1,0 +1,20 @@
+metadata:
+  name: Global Network Configuration Baseline
+  version: "1.0"
+  description: Common configuration requirements for all network devices
+
+policies:
+  ssh:
+    enabled: true
+    version: 2
+
+  remote_access:
+    allowed_protocols:
+      - ssh
+    timeout_minutes: 5
+    timeout_seconds: 0
+
+  logging:
+    timestamps:
+      enabled: true
+      format: datetime

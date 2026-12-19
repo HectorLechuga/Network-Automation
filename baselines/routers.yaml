@@ -1,0 +1,12 @@
+metadata:
+  name: Router Configuration Baseline
+  version: "1.0"
+  description: Baseline configuration for routers
+
+policies:
+  routing:
+    ip_routing_enabled: true
+
+  interfaces:
+    require_descriptions: true
+    shutdown_unused: true

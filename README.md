@@ -45,20 +45,22 @@ For additional infrastructure details, see the
 
 ## Custom CLI Commands
 
+```
 # Displays available automation operations
-`python main.py --help`
+python main.py --help
 
 # Display discovery options 
-`python main.py discover --help`
+python main.py discover --help
 
 # Discover all inventory devices 
-`python main.py discover`
+python main.py discover
 
 # Discover a specific device 
-`python main.py discover --device R1` 
+python main.py discover --device R1
 
 # Discover devices by network role 
-`python main.py discover --role router`
+python main.py discover --role router
+```
 
 ## Repository Structure
 

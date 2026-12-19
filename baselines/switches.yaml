@@ -1,0 +1,16 @@
+metadata:
+  name: Switch Configuration Baseline
+  version: "1.0"
+  description: Baseline configuration for switches
+
+policies:
+  spanning_tree:
+    mode: rapid-pvst
+  
+  interfaces:
+    require_descriptions: true
+    shutdown_unused: true
+
+  trunking: 
+    allow_dynamic_negotiation: false
+    
