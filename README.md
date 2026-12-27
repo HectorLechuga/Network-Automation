@@ -16,12 +16,18 @@ enterprise network using Cisco Modeling Labs (CML).
 
 ## Current Capabilities
 
-| Capability | Description |
-|------------|---------|
-| Inventory Management | Centralized YAML inventory, input validation, and dynamic device filtering by hostname and role  |
-| Connection Management | Reusbale Netmiko SSH connections |
-| Device Discovery | Automated collection of device information using common and role specific commands |
-| Command-Line Interface | Unified application |
+| Capability | Description | 
+|------------|-------------| 
+| Inventory Management | Centralized YAML inventory, input validation, and dynamic device filtering | 
+| Connection Management | Reusable Netmiko SSH connections with environment-based credentials | 
+| Device Discovery | Automated collection of device information using common and role-specific CLI commands | 
+| Configuration Baselines | YAML-based configuration policies defined at global, role, and device levels | 
+| Policy Validation | Validation and recursive merging of configuration baselines | 
+| Configuration Collection | Automated retrieval of Cisco IOS XE configuration and operational data | 
+| Configuration Parsing | Extraction of structured configuration data from CLI output | 
+| Compliance Auditing | Read-only evaluation of device configurations against intended policies | 
+| Command-Line Interface | Unified CLI supporting device discovery, compliance auditing, and device filtering | 
+| Error Handling | Handling of connection failures, authentication errors, and rejected CLI commands |
 
 ## Network Topology
 
@@ -60,6 +66,19 @@ python main.py discover --device R1
 
 # Discover devices by network role 
 python main.py discover --role router
+
+# Display configuration audit options
+python main.py audit --help
+
+# Audit all inventory devices
+python main.py audit
+
+# Audit a specific device
+python main.py audit --device R1
+
+# Audit devices by network role
+python main.py audit --role router
+python main.py audit --role switch
 ```
 
 ## Repository Structure
@@ -87,7 +106,7 @@ Network-Automation/
 - [x] Core automation framework
 - [x] Device discovery
 - [x] Custom CLI and dynamic device filtering
-- [ ] Configuration compliance auditing
+- [x] Configuration compliance auditing
 - [ ] Configuration drift detection
 - [ ] Configuration backup and management
 - [ ] Automated remediation and rollback
@@ -97,4 +116,8 @@ Network-Automation/
 
 ## Project Status
 
-Under active developement. The core automation framework, device discovery, and CLI have been implemented. Next up is developing configuration compliance auditing and declarative network configuration baselines. 
+Under active developement. The core automation framework, device discovery, YAML baselines, configuration parsing and compliance auditing have been implemented.
+
+Need to test compliance workflow using the live CML sandbox.
+
+Future developement will focus on compliance reporting, configuration drift detection, and automated remediation.

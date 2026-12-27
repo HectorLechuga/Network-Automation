@@ -51,7 +51,7 @@ Successfully connected to all three Cisco devices and retrieved their software v
 
 Tested the script using an unreachable IP address (`10.10.20.41`). The script reported the connection failure without producing an unhandled Python exception.
 
-![Connection Failed Test](Screenshots/phase2/Command-failed-test.png)
+![Connection Failed Test](Screenshots/Phase2/Command-failed-test.png)
 
 ### Network Topology
 
