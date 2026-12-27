@@ -1,0 +1,19 @@
+metadata:
+  name: R1 Configuration Baseline
+  version: "1.0"
+  description: Device specific configuration requirements for R1
+
+policies:
+  interfaces:
+    required_descriptions:
+      Ethernet0/0: LAN connection
+      Ethernet0/1: Connection to R2
+      Ethernet0/2: Management interface
+
+    unused_interfaces:
+      - Ethernet0/3
+
+  routing:
+    static_routes:
+      - network: 20.20.20.0/24
+        next_hop: 1.1.1.2
