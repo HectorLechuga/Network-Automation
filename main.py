@@ -5,10 +5,7 @@ from automation.discovery import collect_device_information
 from netmiko.exceptions import (NetmikoTimeoutException, NetmikoAuthenticationException)
 from automation.baseline import get_device_policies
 from automation.compliance import evaluate_compliance
-from automation.configuration import (
-    collect_device_configuration,
-    collect_running_config,
-)
+from automation.configuration import (collect_device_configuration, collect_running_config,)
 from automation.parsers import parse_device_configuration
 from automation.reporting import build_device_report, save_report
 from automation.backup import save_configuration_backup
