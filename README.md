@@ -85,6 +85,8 @@ python main.py audit --role switch
 
 ```
 Network-Automation/
+├── main.py           # CLI and workflow orchestration
+├── baselines/        # Configuration compliance policies
 ├── automation/       # Reusable automation modules
 ├── inventory/        # Centralized device inventory
 ├── scripts/          # Standalone automation prototypes

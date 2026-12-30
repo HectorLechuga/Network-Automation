@@ -92,13 +92,16 @@ def parse_logging_config(output):
     for line in output.splitlines():
         line = line.strip()
 
-        if line == "no service timestamps log":
+        if re.fullmatch(
+            r"no service timestamps log(?:\s+(?:datetime|uptime)(?:\s+.*)?)?",
+            line,
+        ):
             logging_status["timestamps"]["enabled"] = False
             logging_status["timestamps"]["format"] = None
-        
-        # Capture either datertime or uptime
-        else: 
-            match = re.fullmatch(r"service timestamps log\s+(datetime|uptime)(?:\s+.*)?", line )
+
+        # Capture either datetime or uptime
+        else:
+            match = re.fullmatch(r"service timestamps log\s+(datetime|uptime)(?:\s+.*)?", line)
 
             if match:
                 logging_status["timestamps"]["enabled"] = True
@@ -146,6 +149,12 @@ def parse_static_routes(output):
     static_routes = []
 
     for line in output.splitlines():
+        line = line.strip()
+
+        # Skip VRF-scoped routes when auditing the global routing table
+        if line.startswith("ip route vrf "):
+            continue
+
         match = re.fullmatch(r"ip route\s+(\S+)\s+(\S+)\s+(\S+)", line)
 
         if match is None:
@@ -174,15 +183,19 @@ def parse_ip_routing(output):
     enabled = None
 
     for line in output.splitlines():
+        line = line.strip()
+
         if line == "ip routing":
             enabled = True
-        if line == "no ip routing":
+        elif line == "no ip routing":
             enabled = False
 
     return enabled
 
 def parse_spanning_tree_mode(output):
     for line in output.splitlines():
+        line = line.strip()
+
         match = re.fullmatch(r"spanning-tree mode\s+(\S+)", line)
         if match:
             return match.group(1)

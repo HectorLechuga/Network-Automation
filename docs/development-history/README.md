@@ -21,7 +21,7 @@ Using Cisco DevNet Sandbox, I developed and test Python scripts in a virtual net
 
 Developed a Python script to establish an SSH connection to a Cisco Catalyst 8000v router and automatically retrieve device information, interface status, and routing information.
 
-**Python Script:** [device_inventory.py](../..scripts/device_inventory.py)
+**Python Script:** [device_inventory.py](../../scripts/device_inventory.py)
 
 **Documentation:** [Phase 1: Automated Device Inventory](../development-history/phase1-device-inventory.md)
 

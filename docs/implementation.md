@@ -128,7 +128,7 @@ The parser module extracts the following configuration settings:
 - Logging timestamps
 - Interface descriptions and shutdown states
 - IPv4 static routes
-- IP routing routes
+- IP routing status
 - Spanning-tree mode
 - Trunk negotiation status
 
